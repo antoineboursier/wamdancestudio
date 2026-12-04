@@ -192,6 +192,16 @@ select,
 select option {
     background: var(--wp--preset--color--background-600);
     color: var(--wp--preset--color--text-normal);
+    font-size: var(--wam-field-font-size);
+}
+
+/* Aucun choix fait (option vide sélectionnée) : traité comme un placeholder,
+   gris et un peu plus petit. line-height figé pour que le champ ne change pas
+   de hauteur au moment du choix. */
+select:has(option[value=""]:checked) {
+    color: var(--wp--preset--color--text-disabled) !important;
+    font-size: calc(var(--wam-field-font-size) - 2px) !important;
+    line-height: calc(var(--wam-field-font-size) * 1.25) !important;
 }
 
 /* =====================================================

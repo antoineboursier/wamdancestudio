@@ -76,9 +76,8 @@
    SECTION CONTENU ÉDITORIAL (Gutenberg)
    ===================================================== */
 .section-content {
-    max-width: var(--wam-max-content);
     width: 100%;
-    max-width: 100%;
+    max-width: 1200px;
     min-width: 0;
     margin: 0 auto;
     padding: 0 var(--wam-page-mx);

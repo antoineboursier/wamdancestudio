@@ -1647,3 +1647,28 @@ function wamv1_save_billing_address_on_account_details($user_id)
         }
     }
 }
+
+/**
+ * Alerte de stock bas des « Produits WAM » : sous le seuil WooCommerce (réglage
+ * général, ou seuil propre au produit / à la variation), on annonce la quantité
+ * restante. Les autres produits gardent le réglage d'affichage de WooCommerce.
+ */
+function wamv1_is_wam_low_stock($product)
+{
+    return $product
+        && wamv1_is_wam_product($product->get_parent_id() ?: $product->get_id())
+        && $product->managing_stock()
+        && $product->is_in_stock()
+        && $product->get_stock_quantity() > 0
+        && $product->get_stock_quantity() <= wc_get_low_stock_amount($product);
+}
+
+add_filter('woocommerce_get_availability_text', function ($text, $product) {
+    return wamv1_is_wam_low_stock($product)
+        ? sprintf('Plus que %d en stock !', $product->get_stock_quantity())
+        : $text;
+}, 10, 2);
+
+add_filter('woocommerce_get_availability_class', function ($class, $product) {
+    return wamv1_is_wam_low_stock($product) ? $class . ' wam-low-stock' : $class;
+}, 10, 2);

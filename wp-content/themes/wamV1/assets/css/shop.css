@@ -2995,6 +2995,109 @@ p:has(label[for="mailpoet_woocommerce_checkout_optin"]) {
     box-sizing: border-box;
 }
 
+/* Encart d'achat des produits WAM : options (produit variable) et quantité.
+   Les !important répondent à ceux de forms.css et de .woocommerce select. */
+.product-wam__content .variations,
+.product-wam__content .variations tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wam-spacing-sm);
+    margin: 0;
+}
+
+.product-wam__content .variations tr {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--wam-spacing-sm);
+}
+
+.product-wam__content .variations th,
+.product-wam__content .variations td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+    line-height: 1.25;
+}
+
+.product-wam__content .variations label {
+    margin: 0;
+    padding: 0;
+}
+
+.product-wam__content .variations td.value {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--wam-spacing-sm);
+}
+
+/* Liste à la largeur de son contenu */
+.product-wam__content .variations select {
+    width: auto !important;
+    min-width: 14rem; /* pas de saut de largeur au premier choix */
+    max-width: 100%;
+    margin: 0 !important;
+}
+
+/* Pas de lien « Effacer » : on revient sur « Choisir une option » dans la liste */
+.product-wam__content .reset_variations {
+    display: none !important;
+}
+
+.product-wam__content .single_variation p {
+    margin: 0 0 var(--wam-spacing-sm);
+    font-size: var(--wam-font-size-xs);
+    color: var(--wam-color-subtext);
+}
+
+/* Stock bas : message mis en avant (produit simple ou variation) */
+.product-wam__content .stock.wam-low-stock {
+    color: var(--wam-color-orange);
+    font-weight: bold;
+}
+
+/* Quantité et bouton sur une même ligne */
+.product-wam__content form.cart:not(.variations_form),
+.product-wam__content .woocommerce-variation-add-to-cart {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--wam-spacing-sm);
+}
+
+.product-wam__content .quantity {
+    display: flex;
+    margin: 0;
+}
+
+/* Largeur prévue pour 3 chiffres */
+.product-wam__content .quantity input.qty {
+    width: 6rem !important;
+    margin: 0;
+    padding-inline: var(--wam-spacing-sm) !important;
+    text-align: center;
+}
+
+.product-wam__content .single_add_to_cart_button {
+    align-self: flex-start;
+    margin: 0 !important;
+}
+
+.product-wam__content .single_add_to_cart_button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .product-wam__content .product-buy-card {
+        padding: var(--wam-spacing-lg) var(--wam-spacing-md);
+    }
+}
+
 /* =====================================================
    MOBILE : marges intérieures des cartes réduites
    lg md au lieu de xl sur les cartes WooCommerce à fond de carte.

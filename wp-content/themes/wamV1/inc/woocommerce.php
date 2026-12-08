@@ -1672,3 +1672,32 @@ add_filter('woocommerce_get_availability_text', function ($text, $product) {
 add_filter('woocommerce_get_availability_class', function ($class, $product) {
     return wamv1_is_wam_low_stock($product) ? $class . ' wam-low-stock' : $class;
 }, 10, 2);
+
+/**
+ * Fiche d'un produit WAM : quand les prix varient (prix libre…), chaque choix
+ * de la liste affiche le sien, ex. « Petit geste - 0,50 € ».
+ *
+ * Limité aux produits à un seul attribut (au-delà, un choix seul ne fixe pas le
+ * prix) et à la fiche : le même filtre sert aussi au panier.
+ */
+add_filter('woocommerce_variation_option_name', 'wamv1_wam_option_with_price', 10, 4);
+function wamv1_wam_option_with_price($name, $term = null, $attribute = '', $product = null)
+{
+    if (!$product instanceof WC_Product_Variable || !is_product() || !wamv1_is_wam_product($product->get_id())) {
+        return $name;
+    }
+    if (count($product->get_variation_attributes()) !== 1 || $product->get_variation_price('min', true) === $product->get_variation_price('max', true)) {
+        return $name;
+    }
+
+    $value = $term instanceof WP_Term ? $term->slug : $name;
+    foreach ($product->get_visible_children() as $variation_id) {
+        $variation = wc_get_product($variation_id);
+        if ($variation && ($variation->get_attributes()[sanitize_title($attribute)] ?? null) === $value) {
+            $price = html_entity_decode(wp_strip_all_tags(wc_price(wc_get_price_to_display($variation))), ENT_QUOTES, 'UTF-8');
+            return $name . ' - ' . $price;
+        }
+    }
+
+    return $name;
+}

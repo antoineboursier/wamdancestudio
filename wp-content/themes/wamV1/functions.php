@@ -416,6 +416,13 @@ function wamv1_scripts()
     // bloc tarifs est présent dans le contenu — et non plus par slug de page.
 
     // -------------------------------------------------------
+    // Galerie des fiches « Produits WAM »
+    // -------------------------------------------------------
+    if (function_exists('is_product') && is_product() && wamv1_is_wam_product(get_queried_object_id())) {
+        wp_enqueue_script('wamv1-product-gallery', $js . 'product-gallery.js', array('jquery'), $get_ver('assets/js/product-gallery.js'), ['in_footer' => true]);
+    }
+
+    // -------------------------------------------------------
     // WooCommerce — shop.css
     // -------------------------------------------------------
     if (class_exists('WooCommerce') && (is_woocommerce() || is_cart() || is_checkout() || is_account_page() || is_singular('stages') || is_singular('cours') || is_page_template('page-reinscription.php') || is_page('produits-wam'))) {

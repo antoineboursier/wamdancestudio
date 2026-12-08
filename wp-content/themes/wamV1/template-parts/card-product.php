@@ -49,7 +49,7 @@ $thumb_id = get_post_thumbnail_id();
                     </button>
                 </form>
             <?php else : ?>
-                <a class="btn-primary" href="<?php the_permalink(); ?>">Choisir</a>
+                <a class="btn-secondary" href="<?php the_permalink(); ?>">Voir</a>
             <?php endif; ?>
         <?php else : ?>
             <p class="card-product__unavailable color-subtext text-sm">Indisponible</p>

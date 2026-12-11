@@ -15,6 +15,7 @@ require_once get_template_directory() . '/inc/admin-widget-cours.php';
 require_once get_template_directory() . '/inc/cours-options.php';
 require_once get_template_directory() . '/inc/tarifs.php';
 require_once get_template_directory() . '/inc/tarifs-blocks.php';
+require_once get_template_directory() . '/inc/galerie-block.php';
 require_once get_template_directory() . '/inc/schema.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
 require_once get_template_directory() . '/inc/no-comments.php';

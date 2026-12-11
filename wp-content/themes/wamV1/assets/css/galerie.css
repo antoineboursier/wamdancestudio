@@ -1,0 +1,323 @@
+/* =========================================================
+   Bloc « Galerie WAM » : mosaïque, lightbox, éditeur
+   ========================================================= */
+
+/* ---- Mosaïque : colonnes CSS par défaut, placement affiné par galerie.js ---- */
+
+.wam-galerie {
+    width: 100%;
+    margin: var(--wam-spacing-2xl) 0;
+    columns: 2;
+    column-gap: var(--wam-spacing-xs);
+}
+
+/* Posé par le JS : chaque tuile est placée là où il reste de la place. */
+.wam-galerie.is-mosaique {
+    position: relative;
+    columns: auto;
+}
+
+.wam-galerie.is-mosaique .wam-galerie__item {
+    position: absolute;
+    margin: 0;
+}
+
+.wam-galerie.is-mosaique .wam-galerie__media {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Double classe : doit passer devant `.wam-prose a` (soulignement, opacité). */
+.wam-galerie .wam-galerie__item {
+    position: relative;
+    display: block;
+    margin-bottom: var(--wam-spacing-xs);
+    break-inside: avoid;
+    overflow: hidden;
+    border-radius: var(--wam-radius-md);
+    background: var(--wam-color-card-bg);
+    text-decoration: none;
+    cursor: zoom-in;
+    opacity: 1;
+}
+
+.wam-galerie .wam-galerie__item:focus-visible {
+    outline: 3px solid var(--wam-color-yellow);
+    outline-offset: -3px;
+}
+
+.wam-galerie .wam-galerie__media {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    transition: transform var(--wam-transition-slow);
+}
+
+.wam-galerie .wam-galerie__item:hover .wam-galerie__media {
+    transform: scale(1.03);
+}
+
+/* Pastille « lecture » sur les vidéos */
+.wam-galerie .wam-galerie__item--video {
+    cursor: pointer;
+}
+
+/* ::before = rond translucide, ::after = triangle par-dessus */
+.wam-galerie__item--video::before,
+.wam-galerie__item--video::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: var(--wam-z-base);
+    width: 56px;
+    height: 56px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.wam-galerie__item--video::before {
+    border-radius: var(--wam-radius-pill);
+    background: var(--wam-media-glass-bg);
+    border: 1px solid var(--wam-media-glass-border);
+}
+
+.wam-galerie__item--video::after {
+    background: var(--wam-media-on-surface);
+    clip-path: polygon(38% 30%, 74% 50%, 38% 70%);
+}
+
+@media (min-width: 640px) {
+    .wam-galerie {
+        columns: 4;
+    }
+}
+
+@media (min-width: 1024px) {
+    .wam-galerie {
+        columns: 6;
+    }
+}
+
+/* ---- Lightbox : média plein écran avec une marge, boutons posés dans les bords ---- */
+
+.wam-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-height: 100%;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--wam-media-surface);
+    color: var(--wam-media-on-surface);
+}
+
+.wam-lightbox::backdrop {
+    background: var(--wam-media-surface);
+}
+
+html.wam-lightbox-open {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+}
+
+.wam-lightbox__scene {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    padding: var(--wam-spacing-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none; /* pincement et glissement gérés par galerie.js */
+    user-select: none;
+}
+
+.wam-lightbox__scene.is-zoomee img {
+    cursor: grab;
+}
+
+.wam-lightbox__scene img,
+.wam-lightbox__scene video {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.wam-lightbox__compteur {
+    position: absolute;
+    top: var(--wam-spacing-sm);
+    left: var(--wam-spacing-sm);
+    padding: var(--wam-spacing-3xs) var(--wam-spacing-xs);
+    border-radius: var(--wam-radius-pill);
+    background: var(--wam-media-glass-bg);
+}
+
+/* Boutons : `.btn-secondary` du thème. Fermer et flèches sont ronds, avec une petite icône. */
+.wam-lightbox .wam-lightbox__btn {
+    position: absolute;
+    justify-content: center;
+    width: var(--wam-spacing-3xl);
+    height: var(--wam-spacing-3xl);
+    padding: 0;
+    border-radius: var(--wam-radius-pill);
+    background: var(--wam-media-glass-bg);
+}
+
+.wam-lightbox .wam-lightbox__btn .btn-icon {
+    width: var(--wam-spacing-xs);
+    height: var(--wam-spacing-xs);
+}
+
+/* Survol et focus : le bleu le plus foncé de la palette (fixe, même en thème clair). */
+.wam-lightbox .wam-lightbox__btn:hover,
+.wam-lightbox .wam-lightbox__btn:focus-visible {
+    background: var(--wp--preset--color--background-800);
+    opacity: 1;
+}
+
+.wam-lightbox .wam-lightbox__btn[hidden] {
+    display: none;
+}
+
+.wam-lightbox .wam-lightbox__fermer {
+    top: var(--wam-spacing-sm);
+    right: var(--wam-spacing-sm);
+}
+
+/* Télécharger : bouton avec son libellé, en bas à droite. */
+.wam-lightbox .wam-lightbox__telecharger {
+    right: var(--wam-spacing-sm);
+    bottom: var(--wam-spacing-sm);
+    width: auto;
+    gap: var(--wam-spacing-2xs);
+    padding: 0 var(--wam-spacing-md);
+    border-color: var(--wam-media-on-surface);
+    color: var(--wam-media-on-surface);
+    font-weight: normal;
+}
+
+.wam-lightbox .wam-lightbox__telecharger .btn-icon {
+    width: var(--wam-spacing-sm);
+    height: var(--wam-spacing-sm);
+}
+
+.wam-lightbox .wam-lightbox__precedent,
+.wam-lightbox .wam-lightbox__suivant {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.wam-lightbox .wam-lightbox__precedent {
+    left: var(--wam-spacing-sm);
+}
+
+.wam-lightbox .wam-lightbox__suivant {
+    right: var(--wam-spacing-sm);
+}
+
+.wam-lightbox .wam-lightbox__zoom-moins,
+.wam-lightbox .wam-lightbox__zoom-plus {
+    bottom: var(--wam-spacing-sm);
+    left: var(--wam-spacing-sm);
+}
+
+.wam-lightbox .wam-lightbox__zoom-plus {
+    left: calc(var(--wam-spacing-sm) + var(--wam-spacing-3xl) + var(--wam-spacing-2xs));
+}
+
+.wam-lightbox .wam-lightbox__btn[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.wam-lightbox__zoom-moins .btn-icon {
+    --icon-url: url('../images/zoom-moins.svg');
+}
+
+.wam-lightbox__zoom-plus .btn-icon {
+    --icon-url: url('../images/zoom-plus.svg');
+}
+
+.wam-lightbox__fermer .btn-icon {
+    --icon-url: url('../images/close.svg');
+}
+
+.wam-lightbox__telecharger .btn-icon {
+    --icon-url: url('../images/download.svg');
+}
+
+.wam-lightbox__precedent .btn-icon,
+.wam-lightbox__suivant .btn-icon {
+    --icon-url: url('../images/chevron-right.svg');
+}
+
+.wam-lightbox__precedent .btn-icon {
+    transform: rotate(180deg);
+}
+
+@media (min-width: 1024px) {
+    .wam-lightbox__scene {
+        padding: var(--wam-spacing-2xl);
+    }
+}
+
+/* ---- Éditeur ---- */
+
+.wam-galerie-edit {
+    padding: var(--wam-spacing-sm);
+    border: 1px dashed currentColor;
+    border-radius: var(--wam-radius-sm);
+}
+
+.wam-galerie-edit .wam-galerie-edit__titre {
+    margin-bottom: var(--wam-spacing-xs);
+    font-size: var(--wam-font-size-xs);
+    line-height: 1.4;
+    opacity: 0.7;
+}
+
+.wam-galerie-edit__grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--wam-spacing-2xs);
+    margin-bottom: var(--wam-spacing-sm);
+}
+
+.wam-galerie-edit__case {
+    display: flex;
+    flex-direction: column;
+    background: var(--wam-media-on-surface);
+    border-radius: var(--wam-radius-xs);
+    overflow: hidden;
+    cursor: grab;
+}
+
+.wam-galerie-edit__case.is-dragged {
+    opacity: 0.4;
+}
+
+.wam-galerie-edit__case img,
+.wam-galerie-edit__case video,
+.wam-galerie-edit__attente {
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+    background: var(--wam-media-surface);
+    color: var(--wam-media-on-surface);
+    pointer-events: none;
+}
+
+.wam-galerie-edit__actions {
+    display: flex;
+    justify-content: space-between;
+    color: var(--wam-media-surface);
+}

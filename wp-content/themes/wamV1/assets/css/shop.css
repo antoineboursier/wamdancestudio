@@ -2882,7 +2882,7 @@ p:has(label[for="mailpoet_woocommerce_checkout_optin"]) {
    PRODUITS WAM — page liste + fiche
    Markup : page-produits-wam.php, template-parts/card-product.php,
    template-parts/single-product-wam.php
-   Visuel carré aux bords arrondis comme card-event (events.css).
+   Card au même style que card-event (events.css).
    ===================================================== */
 
 .page-products__grid {
@@ -2893,10 +2893,54 @@ p:has(label[for="mailpoet_woocommerce_checkout_optin"]) {
 }
 
 .card-product {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     gap: var(--wam-spacing-md);
     min-width: 0;
+    padding: var(--wam-spacing-2xs);
+    overflow: hidden;
+    background: linear-gradient(to bottom,
+            var(--wp--preset--color--background-800) 0%,
+            var(--wp--preset--color--background-600) 100%);
+    border: 2px solid var(--wp--preset--color--background-600);
+    border-radius: var(--wam-radius-xl);
+    transition: box-shadow var(--wam-transition), transform var(--wam-transition), border-color var(--wam-transition);
+}
+
+/* Bordure en dégradé au survol, comme card-event */
+.card-product::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    border-radius: inherit;
+    background: var(--wam-gradient-brand);
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: destination-out;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--wam-transition);
+    pointer-events: none;
+}
+
+.card-product:hover,
+.card-product:focus-within {
+    box-shadow: var(--wam-shadow-md);
+    transform: translateY(-2px);
+    border-color: transparent;
+}
+
+.card-product:hover::before,
+.card-product:focus-within::before {
+    opacity: 1;
 }
 
 .card-product__media {
@@ -2941,6 +2985,7 @@ p:has(label[for="mailpoet_woocommerce_checkout_optin"]) {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--wam-spacing-sm);
+    padding: 0 var(--wam-spacing-xs) var(--wam-spacing-xs);
 }
 
 .card-product__title {
@@ -2967,12 +3012,11 @@ p:has(label[for="mailpoet_woocommerce_checkout_optin"]) {
     line-height: 1.2;
 }
 
-.card-product__cart {
-    margin: auto 0 0;
-}
-
+/* Boutons (et mention « Indisponible ») toujours en bas de card */
+.card-product__cart,
+.card-product__body > .btn-secondary,
 .card-product__unavailable {
-    margin: 0;
+    margin: auto 0 0;
 }
 
 /* Fiche produit WAM : visuel principal et vignettes de la galerie */
@@ -3046,6 +3090,14 @@ p:has(label[for="mailpoet_woocommerce_checkout_optin"]) {
 
 /* Encart d'achat des produits WAM : options (produit variable) et quantité.
    Les !important répondent à ceux de forms.css et de .woocommerce select. */
+/* Produit variable : la plage de prix (« 15 - 35 ») est un repère discret, en
+   blanc et plus petit. Le prix du choix sélectionné (.single_variation) et les
+   produits à prix fixe ne sont pas touchés. */
+.product-wam__content .product-buy-card--variable > .price {
+    font-size: var(--wam-font-size-md);
+    color: var(--wam-color-text);
+}
+
 .product-wam__content .variations,
 .product-wam__content .variations tbody {
     display: flex;
@@ -3116,6 +3168,12 @@ p:has(label[for="mailpoet_woocommerce_checkout_optin"]) {
     flex-wrap: wrap;
     align-items: stretch;
     gap: var(--wam-spacing-sm);
+}
+
+/* Produit variable seulement : la ligne quantité se détache du prix du choix.
+   Les produits à prix fixe ne sont pas concernés. */
+.product-wam__content .product-buy-card--variable .woocommerce-variation-add-to-cart {
+    margin-top: var(--wam-spacing-md);
 }
 
 .product-wam__content .quantity {

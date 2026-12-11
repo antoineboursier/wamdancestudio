@@ -20,7 +20,14 @@ while (have_posts()) :
     $content       = get_the_content();
 
     // Photo principale d'abord, puis la galerie du produit.
-    $gallery_ids = wc_get_product(get_the_ID())->get_gallery_image_ids();
+    $product     = wc_get_product(get_the_ID());
+    $gallery_ids = $product->get_gallery_image_ids();
+    // Produit variable : le prix affiché avant le choix est une plage (« 15 - 35 »).
+    // Produit variable dont les prix varient seulement : sinon c'est un prix fixe
+    // (même style que les produits simples).
+    $is_price_range = $product->is_type('variable')
+        && (float) $product->get_variation_price('min') !== (float) $product->get_variation_price('max');
+    $buy_class      = $is_price_range ? ' product-buy-card--variable' : '';
     $image_ids   = array_values(array_unique(array_filter(array_merge([get_post_thumbnail_id()], $gallery_ids))));
     ?>
 
@@ -91,7 +98,7 @@ while (have_posts()) :
             <?php endif; ?>
 
             <!-- Encart d'achat : prix, description courte, ajout au panier (sans catégorie ni UGS) -->
-            <div class="product-buy-card">
+            <div class="product-buy-card<?php echo esc_attr($buy_class); ?>">
                 <?php
                 woocommerce_template_single_price();
                 woocommerce_template_single_excerpt();

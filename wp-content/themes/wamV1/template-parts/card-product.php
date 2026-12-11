@@ -44,12 +44,16 @@ $thumb_id = get_post_thumbnail_id();
         <?php if ($product->is_purchasable() && $product->is_in_stock()) : ?>
             <?php if ($product->is_type('simple')) : ?>
                 <form class="card-product__cart" method="post" action="<?php echo esc_url(get_permalink()); ?>">
-                    <button type="submit" name="add-to-cart" value="<?php echo esc_attr($product->get_id()); ?>" class="btn-primary">
+                    <button type="submit" name="add-to-cart" value="<?php echo esc_attr($product->get_id()); ?>" class="btn-secondary">
                         Ajouter au panier
+                        <span class="btn-icon btn-icon--sm" style="--icon-url: url('<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/chevron-right.svg');" aria-hidden="true"></span>
                     </button>
                 </form>
             <?php else : ?>
-                <a class="btn-secondary" href="<?php the_permalink(); ?>">Voir</a>
+                <a class="btn-secondary" href="<?php the_permalink(); ?>">
+                    Ajouter au panier
+                    <span class="btn-icon btn-icon--sm" style="--icon-url: url('<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/chevron-right.svg');" aria-hidden="true"></span>
+                </a>
             <?php endif; ?>
         <?php else : ?>
             <p class="card-product__unavailable color-subtext text-sm">Indisponible</p>
